@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法理迷城：经济法剧本杀</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <h1>️ 法理迷城：经济法实训</h1>
+        
+        <!-- 角色选择 -->
+        <div id="start-screen" class="screen">
+            <p>欢迎来到经济法实训课堂。请选择您的律师角色：</p>
+            <button onclick="startGame('junior')">初级律师 (简单模式)</button>
+            <button onclick="startGame('senior')">高级律师 (复杂模式)</button>
+        </div>
+
+        <!-- 游戏主界面 -->
+        <div id="main-game" class="screen" style="display:none;">
+            <div id="scene-area">
+                <div id="character"></div>
+                <div id="dialog-box">
+                    <p id="dialog-text">加载中...</p>
+                    <p id="speaker" class="speaker"></p>
+                </div>
+            </div>
+            <div id="ui-area">
+                <div id="case-info">
+                    <h3>案件档案: <span id="case-title">无</span></h3>
+                    <p><strong>案由:</strong> <span id="case-type">无</span></p>
+                    <p><strong>当前阶段:</strong> <span id="case-stage">序幕</span></p>
+                </div>
+                <div id="evidence-bag">
+                    <h4> 证据袋 (<span id="evidence-count">0</span>/5)</h4>
+                    <ul id="evidence-list"></ul>
+                </div>
+                <div id="action-area">
+                    <button onclick="nextDialog()">继续 [点击或按空格]</button>
+                    <button onclick="showLegalGuide()" disabled id="law-btn"> 查阅法条</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结局画面 -->
+        <div id="end-screen" class="screen" style="display:none;">
+            <h2 id="end-title">案件结束</h2>
+            <p id="end-result">您的判决影响了最终结果...</p>
+            <button onclick="restartGame()">重新开始</button>
+        </div>
+    </div>
+
+    <!-- 引入数据和逻辑 -->
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
